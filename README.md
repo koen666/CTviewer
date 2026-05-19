@@ -2,6 +2,12 @@
 
 Static Papaya-based NIfTI viewer for GitHub Pages.
 
+## Live site
+
+```text
+http://koen666.github.io/CTviewer/
+```
+
 ## Local development
 
 Run a static server from this directory:
