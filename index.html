@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>CTviewer</title>
+    <link rel="stylesheet" type="text/css" href="assets/papaya.css" />
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+    <script type="text/javascript">
+        var params = [];
+        params["worldSpace"] = true;
+        params["showOrientation"] = true;
+        params["showRuler"] = true;
+        params["smoothDisplay"] = true;
+        params["kioskMode"] = false;
+        params["showControlBar"] = false;
+        params["allowScroll"] = true;
+        params["showImageButtons"] = false;
+        params["showControls"] = true;
+        params["showEULA"] = false;
+        params["loadingComplete"] = function () {
+            if (window.CTViewerApp && typeof window.CTViewerApp.handlePapayaLoaded === "function") {
+                window.CTViewerApp.handlePapayaLoaded();
+            }
+        };
+    </script>
+    <script type="text/javascript" src="assets/papaya.js"></script>
+    <script type="text/javascript" src="app.js" defer></script>
+</head>
+<body>
+    <main class="app-shell">
+        <section class="topbar">
+            <div class="brand-block">
+                <p class="eyebrow">Browser-based medical imaging preview</p>
+                <h1>CTviewer</h1>
+                <p class="lede">Drop a local <code>.nii</code> or <code>.nii.gz</code> file to inspect it instantly in the browser. The image stays on the client side.</p>
+            </div>
+
+            <div class="action-block">
+                <label class="primary-action" for="file-input">
+                    <span>Open Local File</span>
+                </label>
+                <input id="file-input" type="file" accept=".nii,.nii.gz,application/gzip,application/x-gzip" />
+                <button id="reload-button" class="secondary-action" type="button" disabled>Reload Current File</button>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <aside class="sidebar">
+                <section class="panel upload-panel">
+                    <div id="drop-zone" class="drop-zone" tabindex="0" aria-label="Drop NIFTI file here">
+                        <div class="drop-zone-copy">
+                            <p class="drop-title">Drag a NIfTI study here</p>
+                            <p class="drop-subtitle">Supports single-file <code>.nii</code> and <code>.nii.gz</code> volumes</p>
+                        </div>
+                    </div>
+                    <p id="status-line" class="status-line">Ready for a local image file.</p>
+                </section>
+
+                <section class="panel info-panel">
+                    <div class="panel-heading">
+                        <h2>Study</h2>
+                    </div>
+                    <dl class="meta-grid">
+                        <div>
+                            <dt>Filename</dt>
+                            <dd id="meta-filename">No file loaded</dd>
+                        </div>
+                        <div>
+                            <dt>File Size</dt>
+                            <dd id="meta-filesize">-</dd>
+                        </div>
+                        <div>
+                            <dt>Dimensions</dt>
+                            <dd id="meta-dimensions">-</dd>
+                        </div>
+                        <div>
+                            <dt>Voxel Size</dt>
+                            <dd id="meta-voxels">-</dd>
+                        </div>
+                        <div>
+                            <dt>Current Coord</dt>
+                            <dd id="meta-coord">-</dd>
+                        </div>
+                        <div>
+                            <dt>Status</dt>
+                            <dd id="meta-state">Idle</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="panel notes-panel">
+                    <div class="panel-heading">
+                        <h2>Usage</h2>
+                    </div>
+                    <ul class="notes-list">
+                        <li>Scroll to move through slices.</li>
+                        <li>Drag inside the viewer to move the crosshair.</li>
+                        <li>Use Papaya's <code>File</code> menu if you want to add another image as an overlay.</li>
+                    </ul>
+                </section>
+            </aside>
+
+            <section class="viewer-shell">
+                <div class="viewer-frame">
+                    <div class="viewer-header">
+                        <div>
+                            <p class="viewer-label">Orthogonal View</p>
+                            <p class="viewer-caption">Axial, coronal, and sagittal slices rendered locally in your browser.</p>
+                        </div>
+                    </div>
+                    <div id="papaya-host" class="papaya-host">
+                        <div id="papaya-container" class="papaya" data-params="params"></div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
